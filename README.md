@@ -25,6 +25,8 @@ The AWS Cowrie honeypot + Wazuh SIEM project, including SIEM telemetry, detectio
 
 [What-s-going-on-in-Afukam-s-head](https://github.com/Afukam/What-s-going-on-in-Afukam-s-head)
 
+For the latest example of the monitoring and detection environment this separate firewall workstream may eventually complement, see the [December 2 SSH brute-force investigation](https://github.com/Afukam/What-s-going-on-in-Afukam-s-head/blob/main/investigations/2026-12-02-ssh-brute-force.md) and its [redacted Wazuh alert-review evidence PDF](https://github.com/Afukam/What-s-going-on-in-Afukam-s-head/blob/main/2026-12-02-wazuh-alert-review-REDACTED.pdf). These links provide project context only: the firewall lab has not been integrated with AWS, and no firewall protection claim is being made.
+
 The firewall lab is a separate workstream for now. If and when the firewall is integrated with the AWS Cowrie/Wazuh architecture, that connection will be documented in both repositories with evidence.
 
 ## How This Journal Works
@@ -43,7 +45,7 @@ Each entry should capture:
 - Be honest about progress; distinguish planned, attempted, configured, and verified work.
 - Record technical decisions and why they were made.
 - Prefer reproducible steps and sanitized evidence.
-- Never publish credentials, tokens, private keys, or sensitive infrastructure details.
+- Never publish credentials, tokens, private keys, or sensitive network details.
 - Treat failures and limitations as useful engineering evidence.
 - Do not force every experiment into a finished portfolio project.
 
