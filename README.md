@@ -2,53 +2,44 @@
 
 ## Connecting the Dots, One Experiment at a Time
 
-This repository is the second chapter of my learning and homelab journal, dedicated to **network security experimentation and firewall development**.
+This repository is the second chapter of my learning and homelab journal, focused on **network security experimentation and firewall development**.
 
-I've realized that my approach to learning and building is not always linear. I often start with an idea, explore a technology, encounter a problem, discover something new, and later recognize how it connects to something I was already working on.
+The aim is to document the actual engineering process: selecting a compatible platform, configuring network interfaces, testing traffic policy, investigating failures, and preserving evidence. Planned work, configured state, and verified outcomes are kept separate.
 
-Rather than forcing every experiment into a predetermined sequence, I want to document that process.
+## Main Workstream — IPFire Network Security Lab
 
-**The idea is simple: connect the dots backwards.** Start with questions, build and test individual pieces, reflect on what they teach me, and connect them when the architecture and learning objectives become clearer.
+The lab uses IPFire 2.29 (aarch64, Core Update 206) in VirtualBox on an Apple Silicon Mac.
 
-## Main Workstream — Network Security and Firewall Lab
+Recorded initial configuration:
+- RED interface: DHCP (observed address 10.0.2.15 in the NAT setup).
+- GREEN interface: 192.168.10.1/24.
+- GREEN DHCP pool: 192.168.10.100–192.168.10.200.
+- Local search domain: nsalab.local.
 
-The focus of Part II is to build and configure a firewall in an isolated virtual environment, understand network boundaries and traffic policy, and later assess how validated controls can complement the AWS environment.
+The firewall and basic interfaces/DHCP settings have been configured. **End-to-end client connectivity and firewall policy behavior still require validation.** The earlier VirtualBox host-only adapter issue remains relevant; confirm the live adapter/network mapping before treating the recorded interface addresses as currently reachable.
 
-- [Network security and firewall lab notes](./network-security/README.md)
-- [December 1, 2026 — Network security lab beginnings](./journal/2026-12-01.md)
-
-**Current status:** Started — host compatibility and VirtualBox networking investigation. No virtual firewall has been installed or configured yet, and no AWS network controls have been changed as part of this lab.
+- [Network security lab notes](./network-security/README.md)
+- [December 1, 2026 — Initial lab journal](./journal/2026-12-01.md)
 
 ## How This Connects to Part I
 
-The AWS Cowrie honeypot + Wazuh SIEM project, including SIEM telemetry, detection engineering, investigation, controlled exposure, evidence sanitization, and final AWS shutdown, is **complete and documented in Part I**:
+The AWS Cowrie honeypot + Wazuh SIEM project is complete and documented separately in [Part I](https://github.com/Afukam/What-s-going-on-in-Afukam-s-head).
 
-[What-s-going-on-in-Afukam-s-head](https://github.com/Afukam/What-s-going-on-in-Afukam-s-head)
+The firewall lab is an independent workstream. It has not been integrated with AWS, and no claim is made that it protects the Cowrie/Wazuh environment.
 
-For the completed project's final results, see the [AWS Cowrie + Wazuh report](https://github.com/Afukam/What-s-going-on-in-Afukam-s-head/blob/main/AWS-Cowrie-Wazuh-SIEM-Lab.md), [Phase 4 sanitized evidence](https://github.com/Afukam/What-s-going-on-in-Afukam-s-head/tree/main/evidence/phase-4), and [finalization journal](https://github.com/Afukam/What-s-going-on-in-Afukam-s-head/blob/main/journal/2026-12-19-finalization.md). These links provide project context only: the firewall lab has not been integrated with AWS, and no firewall protection claim is being made.
+## Next steps
 
-The firewall lab is a separate workstream for now. If and when the firewall is integrated with the AWS Cowrie/Wazuh architecture, that connection will be documented in both repositories with evidence.
+1. Recheck the VirtualBox VM state and RED/GREEN adapter mappings.
+2. Attach an isolated test client to GREEN.
+3. Validate DHCP lease, default gateway, and DNS resolution.
+4. Inspect and document the actual IPFire firewall policy.
+5. Run controlled allowed/denied traffic tests and retain sanitized logs/screenshots.
+6. Record any policy changes and retest before considering the lab complete.
 
-## How This Journal Works
-
-Each entry should capture:
-- What I set out to do.
-- What I actually configured or tested.
-- What worked and what did not.
-- Errors, constraints, and troubleshooting decisions.
-- Evidence worth preserving.
-- How the experiment may connect to another project.
-- The next concrete step.
-
-## Documentation Principles
+## Documentation principles
 
 - Be honest about progress; distinguish planned, attempted, configured, and verified work.
-- Record technical decisions and why they were made.
+- Record technical decisions, errors, constraints, and troubleshooting.
 - Prefer reproducible steps and sanitized evidence.
 - Never publish credentials, tokens, private keys, or sensitive network details.
-- Treat failures and limitations as useful engineering evidence.
-- Do not force every experiment into a finished portfolio project.
-
-## Part I — SIEM and Detection Work
-
-The first journal remains available here: [What-s-going-on-in-Afukam-s-head](https://github.com/Afukam/What-s-going-on-in-Afukam-s-head). Part I contains the completed AWS Cowrie/Wazuh SIEM build, detection development, telemetry validation, vulnerability-management notes, Phase 4 evidence, and final shutdown record.
+- Do not claim AWS integration or firewall protection without direct validation.
