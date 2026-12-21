@@ -21,11 +21,11 @@ The focus of Part II is to build and configure a firewall in an isolated virtual
 
 ## How This Connects to Part I
 
-The AWS Cowrie honeypot + Wazuh SIEM project, including SIEM telemetry, detection engineering, and investigation, remains in **Part I**:
+The AWS Cowrie honeypot + Wazuh SIEM project, including SIEM telemetry, detection engineering, investigation, controlled exposure, evidence sanitization, and final AWS shutdown, is **complete and documented in Part I**:
 
 [What-s-going-on-in-Afukam-s-head](https://github.com/Afukam/What-s-going-on-in-Afukam-s-head)
 
-For the latest example of the monitoring and detection environment this separate firewall workstream may eventually complement, see the [December 2 SSH brute-force investigation](https://github.com/Afukam/What-s-going-on-in-Afukam-s-head/blob/main/investigations/2026-12-02-ssh-brute-force.md) and its [redacted Wazuh alert-review evidence PDF](https://github.com/Afukam/What-s-going-on-in-Afukam-s-head/blob/main/2026-12-02-wazuh-alert-review-REDACTED.pdf). These links provide project context only: the firewall lab has not been integrated with AWS, and no firewall protection claim is being made.
+For the completed project's final results, see the [AWS Cowrie + Wazuh report](https://github.com/Afukam/What-s-going-on-in-Afukam-s-head/blob/main/AWS-Cowrie-Wazuh-SIEM-Lab.md), [Phase 4 sanitized evidence](https://github.com/Afukam/What-s-going-on-in-Afukam-s-head/tree/main/evidence/phase-4), and [finalization journal](https://github.com/Afukam/What-s-going-on-in-Afukam-s-head/blob/main/journal/2026-12-19-finalization.md). These links provide project context only: the firewall lab has not been integrated with AWS, and no firewall protection claim is being made.
 
 The firewall lab is a separate workstream for now. If and when the firewall is integrated with the AWS Cowrie/Wazuh architecture, that connection will be documented in both repositories with evidence.
 
@@ -51,4 +51,4 @@ Each entry should capture:
 
 ## Part I — SIEM and Detection Work
 
-The first journal remains available here: [What-s-going-on-in-Afukam-s-head](https://github.com/Afukam/What-s-going-on-in-Afukam-s-head). Part I contains the AWS Cowrie/Wazuh SIEM build, detection development, telemetry validation, vulnerability-management notes, and related security work.
+The first journal remains available here: [What-s-going-on-in-Afukam-s-head](https://github.com/Afukam/What-s-going-on-in-Afukam-s-head). Part I contains the completed AWS Cowrie/Wazuh SIEM build, detection development, telemetry validation, vulnerability-management notes, Phase 4 evidence, and final shutdown record.
