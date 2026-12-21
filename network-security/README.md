@@ -1,66 +1,60 @@
-# Network Security Lab — Firewall Foundation
+# Network Security Lab — IPFire Firewall Foundation
 
-_Status: Started · Last updated: 2026-12-01_
+_Status: Firewall installed and basic interface/DHCP configuration completed; policy validation remains in progress._
 
 ## Purpose
 
-Build and configure a firewall in an isolated virtual lab, learn how network policies work, and later assess how the validated controls can be applied to the wider AWS Cowrie/Wazuh environment.
+Build and configure a firewall in an isolated virtual lab, understand network boundaries and traffic policy, and later assess how validated controls can be applied to a separate cloud environment. This lab is not connected to the AWS Cowrie/Wazuh environment.
 
-This workstream is intentionally separate at first. The virtual firewall and AWS-native controls will be explored independently before integration is considered.
+## Host and virtualization environment
 
-## Chosen direction
+- Host: Apple M1 Max, ARM64, 64 GB memory.
+- VirtualBox: 7.2.x ARM64.
+- VirtualBox host-only adapter creation through the legacy `/dev/vboxnetctl` path failed; `vboxnet0` was not available at the time of troubleshooting.
+- IPFire 2.29, aarch64, Core Update 206 was configured in the virtual lab.
 
-The lab will explore both:
+## Recorded IPFire interface configuration
 
-1. **Virtual firewall:** build a firewall appliance in VirtualBox, configure interfaces and policies, and test traffic in an isolated topology.
-2. **AWS-native network controls:** review security groups, network ACLs, and host-level firewall controls for the Cowrie/Wazuh environment.
+| Interface | Role | Recorded configuration |
+|---|---|---|
+| RED | WAN/uplink | DHCP; received 10.0.2.15 in the observed NAT setup |
+| GREEN | LAN | 192.168.10.1/24 |
+| GREEN DHCP | Client address pool | 192.168.10.100–192.168.10.200 |
+| Local search domain | Lab DNS suffix | nsalab.local |
 
-No AWS firewall changes have been made as part of starting this lab.
+These are historical lab configuration values, not a claim that the VM is currently running or reachable. Re-check the live VirtualBox and IPFire state before relying on them.
 
-## Host environment and compatibility findings
+## What has been configured
 
-- Host: Apple M1 Max, ARM64.
-- Memory: 64 GB.
-- Free disk space reported during setup: approximately 315 GB.
-- VirtualBox: 7.2.8.
-- VirtualBox recognizes the ARM64 host.
-- Standard pfSense and OPNsense images are generally x86-64, so compatibility with this ARM host is a constraint.
-- IPFire was identified as a possible ARM64 candidate for further investigation; it has not been installed or tested yet.
+- Selected an ARM64-compatible IPFire image.
+- Configured RED for DHCP.
+- Configured GREEN with 192.168.10.1/24.
+- Configured a GREEN DHCP pool of 192.168.10.100–192.168.10.200.
+- Set the lab search domain to nsalab.local.
 
-## VirtualBox networking progress
+## What still needs validation
 
-- The Mac Wi-Fi interface `en0` was visible as an available bridged interface.
-- Creating a Host-Only network through the legacy `/dev/vboxnetctl` path failed.
-- The next route is to inspect Host-Only networking through VirtualBox Network Manager.
-- Existing NAT Network settings still need inspection.
+- Confirm the VM's current power state and adapter attachment in VirtualBox.
+- Resolve/verify host-only networking and the intended isolated client-to-GREEN path.
+- Connect a test client to GREEN and confirm DHCP lease, gateway, and DNS behavior.
+- Record the active firewall policy and confirm default inbound/forwarding behavior from the actual IPFire configuration.
+- Test permitted and denied traffic from isolated clients and preserve sanitized evidence.
+- Review logs and confirm that the observed traffic matches the intended policy.
+- Document any limitations before considering additional network segments or integrations.
 
 ## Planned topology
 
-The exact topology and addressing plan will be recorded before implementation. The initial concept is an isolated test network with separate WAN-side and LAN-side virtual interfaces. Test machines should not be bridged into a trusted home or campus network without a deliberate reason and safeguards.
-
-## Milestones
-
-- [x] Start a dedicated network security workstream.
-- [x] Confirm host architecture, available memory/storage, and VirtualBox version.
-- [x] Identify the firewall-image architecture compatibility issue.
-- [ ] Create or verify a Host-Only network through VirtualBox Network Manager.
-- [ ] Inspect NAT Network configuration.
-- [ ] Select and verify a firewall distribution/image compatible with the host.
-- [ ] Document the topology, interfaces, and IP addressing.
-- [ ] Install and configure the virtual firewall.
-- [ ] Implement a baseline policy with least-privilege traffic access.
-- [ ] Test allowed and denied traffic and retain sanitized evidence.
-- [ ] Review AWS security groups, network ACLs, and host firewall controls.
-- [ ] Plan and validate integration with the Cowrie/Wazuh environment.
+The intended design separates the RED uplink from the GREEN lab network. The exact adapter-to-VirtualBox-network mapping must be rechecked before further testing. Do not bridge test clients into a trusted home or campus network without a deliberate reason and safeguards.
 
 ## Safety and evidence
 
-- Keep early firewall experiments isolated.
-- Preserve a recovery path before changing network settings.
-- Do not publish credentials, private keys, public IPs, or sensitive network details.
-- Distinguish a planned rule from a configured rule and a configured rule from a tested rule.
-- Do not claim that the firewall protects the AWS honeypot until integration and validation are complete.
+- Keep firewall experiments isolated from trusted networks.
+- Do not publish credentials, private keys, or sensitive network details.
+- Distinguish configured interfaces from tested policy behavior.
+- A configured firewall is not evidence that a particular traffic policy works; record the test traffic and resulting logs.
+- No AWS security groups, network ACLs, or host firewall rules have been changed as part of this Part II lab.
+- Do not claim that this firewall protects the AWS honeypot; no integration is established.
 
-## Latest journal entry
+## Next milestone
 
-See [December 1, 2026 — Connecting the Dots](../journal/2026-12-01.md).
+Validate a client on GREEN, capture DHCP/DNS/gateway evidence, inspect the actual IPFire policy, and run controlled allow/deny tests.
